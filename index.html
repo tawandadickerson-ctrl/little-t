@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little T - Virtual Tawanda</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f1ed;
+  color: #352b2b;
+}
+header {
+  background: #573b4a;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+header h1 { margin: 0; }
+header p { margin-bottom: 0; }
+main {
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #00000012;
+}
+h2 { color: #754d60; }
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+input { border: 1px solid #ccc; }
+button {
+  background: #754d60;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#tasks li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+footer {
+  text-align: center;
+  color: #777;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Little T ❤️</h1>
+  <p>Your Virtual Tawanda</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Hey, girl! 😊</h2>
+    <p>I'm Little T, your personal assistant in the making.</p>
+    <p>I'm here to help you organize your days, recipes, reminders, travel plans and more!</p>
+  </section>
+
+  <section class="card">
+    <h2>My To-Do List</h2>
+    <input id="taskInput" placeholder="What do you need to remember?">
+    <button onclick="addTask()">Add Reminder</button>
+    <ul id="tasks"></ul>
+  </section>
+
+  <section class="card">
+    <h2>What's on your mind?</h2>
+    <p>Our conversation feature is coming soon!</p>
+    <input placeholder="Type a message..." disabled>
+    <button disabled>Send</button>
+  </section>
+</main>
+
+<footer>
+  Little T ❤️ Always here to help.
+</footer>
+
+<script>
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const task = input.value.trim();
+  if (!task) return;
+
+  const tasks = JSON.parse(localStorage.getItem("littleTTasks") || "[]");
+  tasks.push(task);
+  localStorage.setItem("littleTTasks", JSON.stringify(tasks));
+  input.value = "";
+  showTasks();
+}
+
+function showTasks() {
+  const tasks = JSON.parse(localStorage.getItem("littleTTasks") || "[]");
+  document.getElementById("tasks").innerHTML = "";
+  tasks.forEach(task => {
+    const li = document.createElement("li");
+    li.textContent = task;
+    document.getElementById("tasks").appendChild(li);
+  });
+}
+
+showTasks();
+</script>
+
+</body>
+</html>
